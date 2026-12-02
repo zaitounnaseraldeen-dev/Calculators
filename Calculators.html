@@ -1,0 +1,1546 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculation Tools</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple-950: #16072d;
+            --purple-900: #210b3d;
+            --purple-800: #32105a;
+            --purple-700: #4c1d95;
+            --purple-600: #6d28d9;
+            --purple-500: #8b5cf6;
+            --purple-400: #a78bfa;
+            --purple-300: #c4b5fd;
+            --purple-100: #ede9fe;
+            --white: #ffffff;
+            --text: #24113d;
+            --muted: #6b5a7d;
+            --border: rgba(139, 92, 246, 0.18);
+            --shadow: 0 20px 50px rgba(44, 16, 83, 0.16);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(167, 139, 250, 0.28),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    rgba(109, 40, 217, 0.25),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #f8f5ff 0%,
+                    #eee7ff 50%,
+                    #f9f7ff 100%
+                );
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.08);
+            filter: blur(10px);
+            top: -100px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        h1 {
+            max-width: 1200px;
+            margin: 0 auto 35px;
+            padding: 30px;
+
+            text-align: center;
+            color: var(--white);
+
+            font-size: clamp(30px, 5vw, 48px);
+            letter-spacing: -1px;
+
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple-950),
+                    var(--purple-700),
+                    var(--purple-600)
+                );
+
+            box-shadow:
+                0 25px 60px rgba(76, 29, 149, 0.3);
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+
+            top: -90px;
+            right: -40px;
+        }
+
+        /* =========================
+           LANGUAGE BUTTON
+        ========================= */
+
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+
+            z-index: 9999;
+        }
+
+        .language-switcher button {
+            margin: 0;
+            padding: 10px 18px;
+
+            color: white;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple-700),
+                    var(--purple-500)
+                );
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            box-shadow:
+                0 8px 25px rgba(76, 29, 149, 0.3);
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .language-switcher button:hover {
+            transform: translateY(-2px);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple-800),
+                    var(--purple-600)
+                );
+
+            box-shadow:
+                0 12px 30px rgba(76, 29, 149, 0.35);
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            padding: 22px;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            background: rgba(255, 255, 255, 0.72);
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 15px 40px rgba(44, 16, 83, 0.08);
+        }
+
+        button {
+            margin: 0;
+            padding: 11px 17px;
+
+            border: 1px solid rgba(109, 40, 217, 0.15);
+            border-radius: 12px;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            color: var(--purple-800);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #f5f0ff
+                );
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 15px rgba(76, 29, 149, 0.08);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                color 0.2s ease,
+                background 0.2s ease;
+        }
+
+        button:hover {
+            color: var(--white);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple-700),
+                    var(--purple-500)
+                );
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 24px rgba(109, 40, 217, 0.25);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* =========================
+           CALCULATOR CARDS
+        ========================= */
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto 25px;
+            padding: 32px;
+
+            display: none;
+
+            border: 1px solid var(--border);
+            border-radius: 24px;
+
+            background: rgba(255, 255, 255, 0.88);
+
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+
+            box-shadow: var(--shadow);
+
+            animation: containerIn 0.35s ease;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        @keyframes containerIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container h2 {
+            margin: 0 0 24px;
+            padding-bottom: 14px;
+
+            color: var(--purple-800);
+
+            font-size: 28px;
+
+            border-bottom: 2px solid var(--purple-100);
+        }
+
+        /* =========================
+           INPUTS
+        ========================= */
+
+        input[type="number"],
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: min(100%, 280px);
+            min-height: 48px;
+
+            margin: 6px 6px 12px 0;
+            padding: 12px 14px;
+
+            border: 1px solid #ddd2ef;
+            border-radius: 12px;
+
+            outline: none;
+
+            color: var(--text);
+            background: #fbfaff;
+
+            font-size: 15px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            border-color: var(--purple-500);
+
+            background: var(--white);
+
+            box-shadow:
+                0 0 0 4px rgba(139, 92, 246, 0.12);
+        }
+
+        input::placeholder {
+            color: #9888aa;
+        }
+
+        label {
+            display: inline-block;
+            min-width: 110px;
+
+            margin: 5px 0;
+
+            color: var(--purple-800);
+
+            font-weight: 600;
+        }
+
+        /* Calculator action buttons */
+
+        .container > button {
+            color: var(--white);
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple-700),
+                    var(--purple-500)
+                );
+        }
+
+        .container > button:hover {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple-800),
+                    var(--purple-600)
+                );
+        }
+
+        /* =========================
+           RESULTS
+        ========================= */
+
+        .output {
+            min-height: 24px;
+
+            margin-top: 18px;
+            padding: 15px 18px;
+
+            color: var(--purple-900);
+
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.6;
+
+            border-left: 4px solid var(--purple-500);
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #f3edff,
+                    #faf8ff
+                );
+        }
+
+        #calculator button {
+            min-width: 50px;
+            font-size: 18px;
+        }
+
+        /* =========================
+           CLOCK
+        ========================= */
+
+        #clock {
+            text-align: center;
+        }
+
+        #currentTime {
+            padding: 30px;
+
+            font-size: clamp(32px, 8vw, 60px);
+            letter-spacing: 3px;
+
+            color: var(--white);
+
+            border: none;
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple-950),
+                    var(--purple-700)
+                );
+
+            box-shadow:
+                inset 0 0 30px rgba(167, 139, 250, 0.1);
+        }
+
+        /* =========================
+           ARABIC MODE
+        ========================= */
+
+        body.arabic {
+            direction: rtl;
+        }
+
+        body.arabic nav {
+            direction: rtl;
+        }
+
+        body.arabic .container {
+            direction: rtl;
+        }
+
+        body.arabic .output {
+            border-left: none;
+            border-right: 4px solid var(--purple-500);
+            text-align: right;
+        }
+
+        body.arabic .language-switcher {
+            right: auto;
+            left: 20px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                padding: 24px 16px;
+                margin-bottom: 20px;
+                border-radius: 18px;
+            }
+
+            nav {
+                padding: 15px;
+                border-radius: 18px;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .container {
+                padding: 22px 17px;
+                border-radius: 18px;
+            }
+
+            .container h2 {
+                font-size: 23px;
+            }
+
+            input[type="number"],
+            input[type="text"],
+            input[type="date"],
+            select {
+                width: 100%;
+                margin-right: 0;
+            }
+
+            label {
+                display: block;
+                margin-top: 10px;
+            }
+
+            .container > button {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+            }
+
+            body.arabic .language-switcher {
+                right: auto;
+                left: 10px;
+            }
+        }
+
+        /* =========================
+           REDUCED MOTION
+        ========================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button id="languageButton" onclick="toggleLanguage()">العربية</button>
+    </div>
+
+    <h1 id="mainTitle">Calculation Tools</h1>
+
+    <nav>
+        <button onclick="toggleVisibility('calculator')" data-i18n="calculator">Calculator</button>
+        <button onclick="toggleVisibility('taxCalculator')" data-i18n="tax">Tax Calculator</button>
+        <button onclick="toggleVisibility('percentageCalculator')" data-i18n="percentage">Percentage Calculator</button>
+        <button onclick="toggleVisibility('retirementCalculator')" data-i18n="retirement">Retirement Calculator</button>
+        <button onclick="toggleVisibility('discountCalculator')" data-i18n="discount">Discount Calculator</button>
+        <button onclick="toggleVisibility('areaCalculator')" data-i18n="area">Area Calculator</button>
+        <button onclick="toggleVisibility('weightCalculator')" data-i18n="weight">Weight Calculator</button>
+        <button onclick="toggleVisibility('dateDifferenceCalculator')" data-i18n="dateDifference">Difference Calculator Between Two Dates</button>
+        <button onclick="toggleVisibility('temperatureConverter')" data-i18n="temperature">Temperature Converter</button>
+        <button onclick="toggleVisibility('ageCalculator')" data-i18n="age">Age Calculator</button>
+        <button onclick="toggleVisibility('squareCalculator')" data-i18n="square">Square Calculator</button>
+        <button onclick="toggleVisibility('sqrtCalculator')" data-i18n="sqrt">Square Root Calculator</button>
+        <button onclick="toggleVisibility('powerCalculator')" data-i18n="power">Exponent Calculator</button>
+        <button onclick="toggleVisibility('ohmCalculator')" data-i18n="ohm">Ohm Calculator</button>
+        <button onclick="toggleVisibility('clock')" data-i18n="clock">Clock</button>
+    </nav>
+
+    <!-- Simple Calculator -->
+    <div id="calculator" class="container">
+
+        <h2 data-i18n="calculator">Calculator</h2>
+
+        <input
+            type="number"
+            id="num1"
+            placeholder="Enter the first number"
+            data-placeholder="num1"
+        >
+
+        <input
+            type="number"
+            id="num2"
+            placeholder="Enter the second number"
+            data-placeholder="num2"
+        >
+
+        <br>
+
+        <button onclick="calculateBasic('+')">+</button>
+        <button onclick="calculateBasic('-')">-</button>
+        <button onclick="calculateBasic('*')">*</button>
+        <button onclick="calculateBasic('/')">/</button>
+
+        <div id="basicResult" class="output"></div>
+    </div>
+
+    <!-- Tax Calculator -->
+    <div id="taxCalculator" class="container">
+
+        <h2 data-i18n="tax">Tax Calculator</h2>
+
+        <input
+            type="number"
+            id="price"
+            placeholder="Enter Price"
+            data-placeholder="price"
+        >
+
+        <input
+            type="number"
+            id="taxRate"
+            placeholder="Enter tax rate"
+            data-placeholder="taxRate"
+        >
+
+        <button onclick="calculateTax()" data-i18n="calculateAfterTax">
+            Calculate price after tax
+        </button>
+
+        <div id="taxResult" class="output"></div>
+    </div>
+
+    <!-- Percentage Calculator -->
+    <div id="percentageCalculator" class="container">
+
+        <h2 data-i18n="percentage">Percentage Calculator</h2>
+
+        <input
+            type="number"
+            id="totalAmount"
+            placeholder="Total Amount"
+            data-placeholder="totalAmount"
+        >
+
+        <input
+            type="number"
+            id="percentage"
+            placeholder="Percentage"
+            data-placeholder="percentage"
+        >
+
+        <button onclick="calculatePercentage()" data-i18n="calculatePercentage">
+            Calculate the percentage
+        </button>
+
+        <div id="percentageResult" class="output"></div>
+    </div>
+
+    <!-- Retirement Calculator -->
+    <div id="retirementCalculator" class="container">
+
+        <h2 data-i18n="retirement">Retirement Calculator</h2>
+
+        <input
+            type="number"
+            id="startYear"
+            placeholder="Year of Commencement"
+            data-placeholder="startYear"
+        >
+
+        <input
+            type="number"
+            id="contractDuration"
+            placeholder="Contract Duration (Years)"
+            data-placeholder="contractDuration"
+        >
+
+        <button onclick="calculateRetirement()" data-i18n="calculateRetirement">
+            Calculate retirement age
+        </button>
+
+        <div id="retirementResult" class="output"></div>
+    </div>
+
+    <!-- Discount Calculator -->
+    <div id="discountCalculator" class="container">
+
+        <h2 data-i18n="discount">Discount Calculator</h2>
+
+        <input
+            type="number"
+            id="originalPrice"
+            placeholder="Original price"
+            data-placeholder="originalPrice"
+        >
+
+        <input
+            type="number"
+            id="discountRate"
+            placeholder="Discount Percentage"
+            data-placeholder="discountRate"
+        >
+
+        <button onclick="calculateDiscount()" data-i18n="calculateDiscount">
+            Calculate the price after discount
+        </button>
+
+        <div id="discountResult" class="output"></div>
+    </div>
+
+    <!-- Area Calculator -->
+    <div id="areaCalculator" class="container">
+
+        <h2 data-i18n="area">Area Calculator</h2>
+
+        <select id="shape">
+            <option value="rectangle" data-i18n="rectangle">Rectangle</option>
+            <option value="circle" data-i18n="circle">Circle</option>
+            <option value="triangle" data-i18n="triangle">Triangle</option>
+            <option value="square" data-i18n="squareShape">Square</option>
+            <option value="parallelogram" data-i18n="parallelogram">Parallelogram</option>
+        </select>
+
+        <br>
+
+        <input
+            type="number"
+            id="length"
+            placeholder="Enter length"
+            data-placeholder="length"
+        >
+
+        <input
+            type="number"
+            id="width"
+            placeholder="Enter width"
+            data-placeholder="width"
+        >
+
+        <button onclick="calculateArea()" data-i18n="calculateArea">
+            Calculate area
+        </button>
+
+        <div id="areaResult" class="output"></div>
+    </div>
+
+    <!-- Weight Calculator -->
+    <div id="weightCalculator" class="container">
+
+        <h2 data-i18n="weight">Weight Calculator</h2>
+
+        <input
+            type="number"
+            id="weight"
+            placeholder="Enter weight (kg)"
+            data-placeholder="weight"
+        >
+
+        <input
+            type="number"
+            id="height"
+            placeholder="Enter height (please use decimal like 1.77)"
+            data-placeholder="height"
+        >
+
+        <button onclick="calculateWeight()" data-i18n="calculateWeight">
+            Calculate healthy weight
+        </button>
+
+        <div id="weightResult" class="output"></div>
+    </div>
+
+    <!-- Date Difference Calculator -->
+    <div id="dateDifferenceCalculator" class="container">
+
+        <h2 data-i18n="dateDifference">
+            Date Difference Calculator
+        </h2>
+
+        <input type="date" id="startDate">
+        <input type="date" id="endDate">
+
+        <button onclick="calculateDateDifference()" data-i18n="calculateDateDifference">
+            Calculate difference between dates
+        </button>
+
+        <div id="dateDifferenceResult" class="output"></div>
+    </div>
+
+    <!-- Temperature Converter -->
+    <div id="temperatureConverter" class="container">
+
+        <h2 data-i18n="temperature">
+            Temperature Converter
+        </h2>
+
+        <select id="temperatureUnitFrom">
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+        </select>
+
+        <input
+            type="number"
+            id="temperatureValue"
+            placeholder="Enter temperature"
+            data-placeholder="temperatureValue"
+        >
+
+        <select id="temperatureUnitTo">
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+        </select>
+
+        <button onclick="convertTemperature()" data-i18n="convert">
+            Convert
+        </button>
+
+        <div id="temperatureResult" class="output"></div>
+    </div>
+
+    <!-- Ohm Calculator -->
+    <div id="ohmCalculator" class="container">
+
+        <h2 data-i18n="ohm">
+            Ohm Calculator
+        </h2>
+
+        <label for="voltage" data-i18n="voltageLabel">
+            Voltage (V):
+        </label>
+
+        <input
+            type="number"
+            id="voltage"
+            placeholder="Enter voltage"
+            data-placeholder="voltage"
+        >
+
+        <br>
+
+        <label for="current" data-i18n="currentLabel">
+            Current (I):
+        </label>
+
+        <input
+            type="number"
+            id="current"
+            placeholder="Enter current"
+            data-placeholder="current"
+        >
+
+        <br>
+
+        <label for="resistance" data-i18n="resistanceLabel">
+            Resistance (R):
+        </label>
+
+        <input
+            type="number"
+            id="resistance"
+            placeholder="Enter resistance"
+            data-placeholder="resistance"
+        >
+
+        <br>
+
+        <button onclick="calculateOhm()" data-i18n="calculate">
+            Calculate
+        </button>
+
+        <div id="ohmResult" class="output"></div>
+    </div>
+
+    <!-- Clock -->
+    <div id="clock" class="container">
+
+        <h2 data-i18n="clock">
+            Clock
+        </h2>
+
+        <div id="currentTime" class="output"></div>
+    </div>
+
+    <!-- Age Calculator -->
+    <div id="ageCalculator" class="container">
+
+        <h2 data-i18n="age">
+            Age Calculator
+        </h2>
+
+        <input type="date" id="birthDate">
+
+        <button onclick="calculateAge()" data-i18n="calculateAge">
+            Calculate Age
+        </button>
+
+        <div id="ageResult" class="output"></div>
+    </div>
+
+    <!-- Square Calculator -->
+    <div id="squareCalculator" class="container">
+
+        <h2 data-i18n="square">
+            Square Calculator
+        </h2>
+
+        <input
+            type="number"
+            id="numberToSquare"
+            placeholder="Enter a number"
+            data-placeholder="numberToSquare"
+        >
+
+        <button onclick="calculateSquare()" data-i18n="calculateSquare">
+            Calculate Square
+        </button>
+
+        <div id="squareResult" class="output"></div>
+    </div>
+
+    <!-- Square Root Calculator -->
+    <div id="sqrtCalculator" class="container">
+
+        <h2 data-i18n="sqrt">
+            Square Root Calculator
+        </h2>
+
+        <input
+            type="number"
+            id="numberForSqrt"
+            placeholder="Enter a number"
+            data-placeholder="numberForSqrt"
+        >
+
+        <button onclick="calculateSqrt()" data-i18n="calculateSqrt">
+            Calculate Square Root
+        </button>
+
+        <div id="sqrtResult" class="output"></div>
+    </div>
+
+    <!-- Power Calculator -->
+    <div id="powerCalculator" class="container">
+
+        <h2 data-i18n="power">
+            Exponent Calculator
+        </h2>
+
+        <input
+            type="number"
+            id="base"
+            placeholder="Base Number"
+            data-placeholder="base"
+        >
+
+        <input
+            type="number"
+            id="exponent"
+            placeholder="Exponent"
+            data-placeholder="exponent"
+        >
+
+        <button onclick="calculatePower()" data-i18n="calculatePower">
+            Calculate Power
+        </button>
+
+        <div id="powerResult" class="output"></div>
+    </div>
+
+
+<script>
+
+    /* =====================================================
+       ORIGINAL JAVASCRIPT
+       ===================================================== */
+
+    function convertTemperature() {
+        let temperatureValue = parseFloat(document.getElementById('temperatureValue').value);
+        let unitFrom = document.getElementById('temperatureUnitFrom').value;
+        let unitTo = document.getElementById('temperatureUnitTo').value;
+        let result;
+
+        if (unitFrom === "C" && unitTo === "F") {
+            result = (temperatureValue * 9/5) + 32;
+        } else if (unitFrom === "F" && unitTo === "C") {
+            result = (temperatureValue - 32) * 5/9;
+        } else if (unitFrom === "C" && unitTo === "K") {
+            result = temperatureValue + 273.15;
+        } else if (unitFrom === "K" && unitTo === "C") {
+            result = temperatureValue - 273.15;
+        } else if (unitFrom === "F" && unitTo === "K") {
+            result = (temperatureValue - 32) * 5/9 + 273.15;
+        } else if (unitFrom === "K" && unitTo === "F") {
+            result = (temperatureValue - 273.15) * 9/5 + 32;
+        } else {
+            result = temperatureValue;
+        }
+
+        document.getElementById('temperatureResult').innerText =
+            `Converted temperature: ${result.toFixed(2)} ${unitTo}`;
+    }
+
+
+    function toggleVisibility(id) {
+        let allContainers = document.querySelectorAll('.container');
+
+        allContainers.forEach(container =>
+            container.classList.remove('active')
+        );
+
+        document.getElementById(id).classList.add('active');
+    }
+
+
+    function calculateBasic(operator) {
+        let num1 = parseFloat(document.getElementById('num1').value);
+        let num2 = parseFloat(document.getElementById('num2').value);
+        let result;
+
+        if (operator === '+') result = num1 + num2;
+        if (operator === '-') result = num1 - num2;
+        if (operator === '*') result = num1 * num2;
+        if (operator === '/') result = num1 / num2;
+
+        document.getElementById('basicResult').textContent = result;
+    }
+
+
+    function calculateTax() {
+        let price = parseFloat(document.getElementById('price').value);
+        let taxRate = parseFloat(document.getElementById('taxRate').value);
+
+        let total = price + (price * (taxRate / 100));
+
+        document.getElementById('taxResult').textContent =
+            "Price After Tax: " + total;
+    }
+
+
+    function calculatePercentage() {
+        let totalAmount =
+            parseFloat(document.getElementById('totalAmount').value);
+
+        let percentage =
+            parseFloat(document.getElementById('percentage').value);
+
+        let result = (percentage / 100) * totalAmount;
+
+        document.getElementById('percentageResult').textContent =
+            "The percentage is: " + result;
+    }
+
+
+    function calculateRetirement() {
+        let startYear =
+            parseInt(document.getElementById('startYear').value);
+
+        let contractDuration =
+            parseInt(document.getElementById('contractDuration').value);
+
+        let retirementYear = startYear + contractDuration;
+
+        document.getElementById('retirementResult').textContent =
+            "The retirement year will be: " + retirementYear;
+    }
+
+
+    function calculateDiscount() {
+        let originalPrice =
+            parseFloat(document.getElementById('originalPrice').value);
+
+        let discountRate =
+            parseFloat(document.getElementById('discountRate').value);
+
+        let discountAmount =
+            (discountRate / 100) * originalPrice;
+
+        let finalPrice =
+            originalPrice - discountAmount;
+
+        document.getElementById('discountResult').textContent =
+            "The price after discount is: " + finalPrice;
+    }
+
+
+    function calculateArea() {
+        let shape = document.getElementById('shape').value;
+
+        let length =
+            parseFloat(document.getElementById('length').value);
+
+        let width =
+            parseFloat(document.getElementById('width').value);
+
+        let area;
+
+        if (shape === "rectangle") area = length * width;
+
+        if (shape === "circle")
+            area = Math.PI * Math.pow(length / 2, 2);
+
+        if (shape === "triangle")
+            area = 0.5 * length * width;
+
+        if (shape === "square")
+            area = Math.pow(length, 2);
+
+        if (shape === "parallelogram")
+            area = length * width;
+
+        document.getElementById('areaResult').textContent =
+            "The area is: " + area;
+    }
+
+
+    function calculateWeight() {
+        let weight =
+            parseFloat(document.getElementById('weight').value);
+
+        let height =
+            parseFloat(document.getElementById('height').value);
+
+        let bmi =
+            weight / Math.pow(height, 2);
+
+        let healthStatus = "Unhealthy";
+        let advice = "";
+
+        if (bmi < 18.5) {
+            healthStatus = "Underweight";
+            advice = "It is recommended to gain weight.";
+
+        } else if (bmi >= 18.5 && bmi < 24.9) {
+            healthStatus = "Healthy weight";
+
+        } else if (bmi >= 25) {
+            healthStatus = "Overweight";
+            advice = "It is recommended to lose weight.";
+        }
+
+        document.getElementById('weightResult').textContent =
+            "Body Mass Index: " + bmi +
+            " - " + healthStatus + " " + advice;
+    }
+
+
+    function calculateDateDifference() {
+        let startDate =
+            new Date(document.getElementById('startDate').value);
+
+        let endDate =
+            new Date(document.getElementById('endDate').value);
+
+        let diffTime =
+            Math.abs(endDate - startDate);
+
+        let diffDays =
+            Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+        document.getElementById('dateDifferenceResult').textContent =
+            "The difference between the dates is: " +
+            diffDays + " days";
+    }
+
+
+    function calculateAge() {
+        let birthDate =
+            new Date(document.getElementById('birthDate').value);
+
+        let today = new Date();
+
+        let age =
+            today.getFullYear() - birthDate.getFullYear();
+
+        let month =
+            today.getMonth() - birthDate.getMonth();
+
+        if (
+            month < 0 ||
+            (month === 0 && today.getDate() < birthDate.getDate())
+        ) {
+            age--;
+        }
+
+        let zodiacSign = getZodiacSign(birthDate);
+
+        document.getElementById('ageResult').textContent =
+            "Your age is: " + age +
+            " years. Your zodiac sign is: " +
+            zodiacSign;
+    }
+
+
+    function getZodiacSign(birthDate) {
+        let month = birthDate.getMonth() + 1;
+        let day = birthDate.getDate();
+
+        let zodiacSigns = [
+            { sign: "Capricorn", end: 19, month: 1 },
+            { sign: "Aquarius", end: 18, month: 2 },
+            { sign: "Pisces", end: 20, month: 3 },
+            { sign: "Aries", end: 19, month: 4 },
+            { sign: "Taurus", end: 20, month: 5 },
+            { sign: "Gemini", end: 20, month: 6 },
+            { sign: "Cancer", end: 22, month: 7 },
+            { sign: "Leo", end: 22, month: 8 },
+            { sign: "Virgo", end: 22, month: 9 },
+            { sign: "Libra", end: 22, month: 10 },
+            { sign: "Scorpio", end: 21, month: 11 },
+            { sign: "Sagittarius", end: 21, month: 12 }
+        ];
+
+        for (let i = 0; i < zodiacSigns.length; i++) {
+
+            if (
+                month === zodiacSigns[i].month &&
+                day <= zodiacSigns[i].end
+            ) {
+                return zodiacSigns[i].sign;
+            }
+        }
+
+        return "Capricorn";
+    }
+
+
+    function calculateSquare() {
+        let number =
+            parseFloat(document.getElementById('numberToSquare').value);
+
+        let result =
+            Math.pow(number, 2);
+
+        document.getElementById('squareResult').textContent =
+            "The square of the number is: " + result;
+    }
+
+
+    function calculateSqrt() {
+        let number =
+            parseFloat(document.getElementById('numberForSqrt').value);
+
+        let result =
+            Math.sqrt(number);
+
+        document.getElementById('sqrtResult').textContent =
+            "The square root is: " + result;
+    }
+
+
+    function calculatePower() {
+        let base =
+            parseFloat(document.getElementById('base').value);
+
+        let exponent =
+            parseFloat(document.getElementById('exponent').value);
+
+        let result =
+            Math.pow(base, exponent);
+
+        document.getElementById('powerResult').textContent =
+            "The result is: " + result;
+    }
+
+
+    function calculateOhm() {
+        let voltage =
+            parseFloat(document.getElementById('voltage').value);
+
+        let current =
+            parseFloat(document.getElementById('current').value);
+
+        let resistance =
+            parseFloat(document.getElementById('resistance').value);
+
+        let result;
+
+        if (voltage && current) {
+
+            result = voltage / current;
+
+            document.getElementById('ohmResult').textContent =
+                "Resistance is: " + result + " Ohms";
+
+        } else if (voltage && resistance) {
+
+            result = voltage / resistance;
+
+            document.getElementById('ohmResult').textContent =
+                "Current is: " + result + " Amps";
+
+        } else if (current && resistance) {
+
+            result = current * resistance;
+
+            document.getElementById('ohmResult').textContent =
+                "Voltage is: " + result + " Volts";
+
+        } else {
+
+            document.getElementById('ohmResult').textContent =
+                "Please enter values for Voltage, Current, or Resistance.";
+        }
+    }
+
+
+    function updateClock() {
+        const now = new Date();
+
+        const hours =
+            now.getHours().toString().padStart(2, '0');
+
+        const minutes =
+            now.getMinutes().toString().padStart(2, '0');
+
+        const seconds =
+            now.getSeconds().toString().padStart(2, '0');
+
+        const timeString =
+            `${hours}:${minutes}:${seconds}`;
+
+        document.getElementById('currentTime').textContent =
+            "Current Time: " + timeString;
+    }
+
+
+    setInterval(updateClock, 1000);
+
+
+    /* =====================================================
+       BILINGUAL SYSTEM
+       ===================================================== */
+
+    let currentLanguage = "en";
+
+
+    const translations = {
+
+        en: {
+
+            title: "Calculation Tools",
+
+            calculator: "Calculator",
+            tax: "Tax Calculator",
+            percentage: "Percentage Calculator",
+            retirement: "Retirement Calculator",
+            discount: "Discount Calculator",
+            area: "Area Calculator",
+            weight: "Weight Calculator",
+            dateDifference: "Difference Calculator Between Two Dates",
+            temperature: "Temperature Converter",
+            age: "Age Calculator",
+            square: "Square Calculator",
+            sqrt: "Square Root Calculator",
+            power: "Exponent Calculator",
+            ohm: "Ohm Calculator",
+            clock: "Clock",
+
+            calculate: "Calculate",
+            calculateAfterTax: "Calculate price after tax",
+            calculatePercentage: "Calculate the percentage",
+            calculateRetirement: "Calculate retirement age",
+            calculateDiscount: "Calculate the price after discount",
+            calculateArea: "Calculate area",
+            calculateWeight: "Calculate healthy weight",
+            calculateDateDifference: "Calculate difference between dates",
+            convert: "Convert",
+            calculateAge: "Calculate Age",
+            calculateSquare: "Calculate Square",
+            calculateSqrt: "Calculate Square Root",
+            calculatePower: "Calculate Power",
+
+            rectangle: "Rectangle",
+            circle: "Circle",
+            triangle: "Triangle",
+            squareShape: "Square",
+            parallelogram: "Parallelogram",
+
+            voltageLabel: "Voltage (V):",
+            currentLabel: "Current (I):",
+            resistanceLabel: "Resistance (R):",
+
+            num1: "Enter the first number",
+            num2: "Enter the second number",
+            price: "Enter Price",
+            taxRate: "Enter tax rate",
+            totalAmount: "Total Amount",
+            percentage: "Percentage",
+            startYear: "Year of Commencement",
+            contractDuration: "Contract Duration (Years)",
+            originalPrice: "Original price",
+            discountRate: "Discount Percentage",
+            length: "Enter length",
+            width: "Enter width",
+            weight: "Enter weight (kg)",
+            height: "Enter height (please use decimal like 1.77)",
+            temperatureValue: "Enter temperature",
+            voltage: "Enter voltage",
+            current: "Enter current",
+            resistance: "Enter resistance",
+            numberToSquare: "Enter a number",
+            numberForSqrt: "Enter a number",
+            base: "Base Number",
+            exponent: "Exponent",
+
+            language: "العربية"
+        },
+
+
+        ar: {
+
+            title: "أدوات الحساب",
+
+            calculator: "الحاسبة",
+            tax: "حاسبة الضرائب",
+            percentage: "حاسبة النسبة المئوية",
+            retirement: "حاسبة التقاعد",
+            discount: "حاسبة الخصم",
+            area: "حاسبة المساحة",
+            weight: "حاسبة الوزن",
+            dateDifference: "حاسبة الفرق بين تاريخين",
+            temperature: "محول درجات الحرارة",
+            age: "حاسبة العمر",
+            square: "حاسبة التربيع",
+            sqrt: "حاسبة الجذر التربيعي",
+            power: "حاسبة الأس",
+            ohm: "حاسبة أوم",
+            clock: "الساعة",
+
+            calculate: "احسب",
+            calculateAfterTax: "احسب السعر بعد الضريبة",
+            calculatePercentage: "احسب النسبة المئوية",
+            calculateRetirement: "احسب سنة التقاعد",
+            calculateDiscount: "احسب السعر بعد الخصم",
+            calculateArea: "احسب المساحة",
+            calculateWeight: "احسب الوزن الصحي",
+            calculateDateDifference: "احسب الفرق بين التاريخين",
+            convert: "تحويل",
+            calculateAge: "احسب العمر",
+            calculateSquare: "احسب التربيع",
+            calculateSqrt: "احسب الجذر التربيعي",
+            calculatePower: "احسب القوة",
+
+            rectangle: "مستطيل",
+            circle: "دائرة",
+            triangle: "مثلث",
+            squareShape: "مربع",
+            parallelogram: "متوازي الأضلاع",
+
+            voltageLabel: "الجهد (V):",
+            currentLabel: "التيار (I):",
+            resistanceLabel: "المقاومة (R):",
+
+            num1: "أدخل الرقم الأول",
+            num2: "أدخل الرقم الثاني",
+            price: "أدخل السعر",
+            taxRate: "أدخل نسبة الضريبة",
+            totalAmount: "المبلغ الإجمالي",
+            percentage: "النسبة المئوية",
+            startYear: "سنة البدء",
+            contractDuration: "مدة العقد (بالسنوات)",
+            originalPrice: "السعر الأصلي",
+            discountRate: "نسبة الخصم",
+            length: "أدخل الطول",
+            width: "أدخل العرض",
+            weight: "أدخل الوزن (كغ)",
+            height: "أدخل الطول (استخدم رقمًا عشريًا مثل 1.77)",
+            temperatureValue: "أدخل درجة الحرارة",
+            voltage: "أدخل الجهد",
+            current: "أدخل التيار",
+            resistance: "أدخل المقاومة",
+            numberToSquare: "أدخل رقمًا",
+            numberForSqrt: "أدخل رقمًا",
+            base: "الأساس",
+            exponent: "الأس",
+
+            language: "English"
+        }
+    };
+
+
+    function toggleLanguage() {
+
+        currentLanguage =
+            currentLanguage === "en" ? "ar" : "en";
+
+        const t =
+            translations[currentLanguage];
+
+        document.documentElement.lang =
+            currentLanguage;
+
+        document.body.classList.toggle(
+            "arabic",
+            currentLanguage === "ar"
+        );
+
+
+        /* Main title */
+
+        document.getElementById("mainTitle").textContent =
+            t.title;
+
+
+        /* Navigation + headings */
+
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+
+            const key =
+                element.getAttribute("data-i18n");
+
+            if (t[key]) {
+                element.textContent = t[key];
+            }
+        });
+
+
+        /* Placeholders */
+
+        document.querySelectorAll("[data-placeholder]").forEach(input => {
+
+            const key =
+                input.getAttribute("data-placeholder");
+
+            if (t[key]) {
+                input.placeholder = t[key];
+            }
+        });
+
+
+        /* Language button */
+
+        document.getElementById("languageButton").textContent =
+            t.language;
+    }
+
+</script>
+
+</body>
+</html>
+```
